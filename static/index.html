@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse AI — Academic Intelligence, Subject Gap Analyzer & Performance Tracker</title>
+  <meta name="description" content="AI-assisted educational support system: analyze subject marks, calculate required performance increase, track historical exam results, and access curated notes and YouTube channels.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">EduPulse <span class="badge-ai">Academic AI</span></div>
+          <div class="brand-subtitle">Subject Gap Analytics, Performance Trajectory & Learning Hub</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="main-nav-tabs">
+        <button class="nav-tab-btn active" data-tab="subjects">
+          <span class="tab-icon">📊</span>
+          <span>Subject Marks & Gap</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="history">
+          <span class="tab-icon">📈</span>
+          <span>Result Trajectory Tracker</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="predictor">
+          <span class="tab-icon">🧠</span>
+          <span>Behavioral ML Predictor</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="resources">
+          <span class="tab-icon">📚</span>
+          <span>YouTube Channels & Notes</span>
+        </button>
+      </nav>
+
+      <div class="header-meta">
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn active" data-theme="dark" title="Dark mode">Dark</button>
+          <button type="button" class="theme-btn" data-theme="light" title="Light mode">Light</button>
+        </div>
+        <a href="https://doi.org/10.5281/zenodo.16459132" target="_blank" rel="noopener" class="dataset-badge" title="Zenodo Record 16459132">
+          <span class="zenodo-dot"></span>
+          Zenodo ML (14,003 Students)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport Layout -->
+  <main class="main-container">
+
+    <!-- ==================================================================== -->
+    <!-- TAB 1: SUBJECT MARKS & PERFORMANCE GAP ANALYZER                      -->
+    <!-- ==================================================================== -->
+    <section class="tab-view active" id="viewSubjects">
+      <div class="section-intro">
+        <div>
+          <h2 class="view-heading">Subject Performance Gap Analyzer</h2>
+          <p class="view-desc">Enter your current marks and target goals to see exactly <strong>how much performance you need to increase</strong> for each subject, along with curated YouTube playlists and study roadmaps.</p>
+        </div>
+        <div class="intro-actions">
+          <button id="btnLoadSampleSemester" class="btn btn-secondary btn-sm">
+            ✨ Load Typical Engineering Semester (5 Subjects)
+          </button>
+          <button id="btnAddSubjectRow" class="btn btn-primary btn-sm">
+            ➕ Add Subject
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout -->
+      <div class="two-col-grid">
+        <!-- Left: Subject Input Table -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title">Your Current Subjects & Marks</h3>
+            <span class="panel-badge">Interactive Target Calculator</span>
+          </div>
+
+          <div class="subject-input-list" id="subjectInputList">
+            <!-- Dynamic Subject Rows -->
+          </div>
+
+          <div class="panel-actions">
+            <button id="btnCalculateSubjectGap" class="btn btn-primary btn-block">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Calculate Required Performance Increase & Get Recommendations
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Diagnostic Performance Gap Summary & Roadmaps -->
+        <div class="panel-card" id="subjectResultsPanel">
+          <div class="panel-header">
+            <h3 class="panel-title">Subject-Wise Performance Gap Analysis</h3>
+            <span class="panel-badge" id="overallGapBadge">Overall Target Gap: --%</span>
+          </div>
+
+          <!-- Overall Summary Cards -->
+          <div class="summary-stat-grid" id="subjectStatsGrid">
+            <div class="stat-card">
+              <span class="stat-num" id="statCurrentPct">--%</span>
+              <span class="stat-label">Current Average</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="statTargetPct">--%</span>
+              <span class="stat-label">Target Goal</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num stat-highlight" id="statGapPct">--%</span>
+              <span class="stat-label">Performance Boost Needed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num stat-alert" id="statCriticalCount">0</span>
+              <span class="stat-label">High Priority Subjects</span>
+            </div>
+          </div>
+
+          <!-- Subject Cards with Target Gap & Curated YouTube Channels -->
+          <div class="subject-gap-cards-container" id="subjectGapCards">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 2: RESULT TRAJECTORY TRACKER (EXAM-BY-EXAM HISTORY)              -->
+    <!-- ==================================================================== -->
+    <section class="tab-view" id="viewHistory">
+      <div class="section-intro">
+        <div>
+          <h2 class="view-heading">My Exam Result & Performance Trajectory Tracker</h2>
+          <p class="view-desc">Log your marks every time an exam result is published (Quizzes, Midterms, Semester Finals) to automatically monitor whether your academic trajectory is <strong>Improving 🚀</strong>, <strong>Declining ⚠️</strong>, or <strong>Steady ⚖️</strong>.</p>
+        </div>
+        <button id="btnOpenNewExamModal" class="btn btn-primary btn-sm">
+          ➕ Record New Exam / Semester Result
+        </button>
+      </div>
+
+      <!-- Trajectory Status Card -->
+      <div class="trajectory-alert-card" id="trajectoryAlertCard">
+        <div class="traj-icon" id="trajIcon">📈</div>
+        <div class="traj-content">
+          <div class="traj-header">
+            <h3 class="traj-status" id="trajStatus">Analyzing Academic Trajectory...</h3>
+            <span class="traj-delta" id="trajDelta">--% vs previous</span>
+          </div>
+          <p class="traj-desc" id="trajDesc">Add at least two exam results to evaluate your long-term score momentum and identify improvement trends.</p>
+        </div>
+      </div>
+
+      <!-- History Visual Chart & Log Table -->
+      <div class="two-col-grid">
+        <!-- SVG Trajectory Line Graph -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title">Score Progression Over Time (%)</h3>
+            <span class="panel-badge">Historical Trend</span>
+          </div>
+          <div class="chart-container">
+            <svg id="trajectoryChart" class="trajectory-svg" viewBox="0 0 500 220">
+              <!-- SVG chart elements populated via JS -->
+            </svg>
+          </div>
+        </div>
+
+        <!-- Historical Exam Records List -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3 class="panel-title">Logged Exam & Semester Results</h3>
+            <button id="btnClearExamHistory" class="btn-text-sm">Clear All History</button>
+          </div>
+          <div class="exam-records-list" id="examRecordsList">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 3: BEHAVIORAL ML PREDICTOR (ZENODO RANDOM FOREST MODEL)          -->
+    <!-- ==================================================================== -->
+    <section class="tab-view" id="viewPredictor">
+      <div class="section-intro">
+        <div>
+          <h2 class="view-heading">Behavioral Machine Learning Performance Predictor</h2>
+          <p class="view-desc">Trained on 14,003 student records from Zenodo Record 16459132. Predicts continuous exam scores and identifies multi-factor early academic risk.</p>
+        </div>
+      </div>
+
+      <div class="main-layout-predictor">
+        <!-- Left: Sliders & Personas -->
+        <div class="panel-card">
+          <div class="section-label">Quick Demonstration Personas:</div>
+          <div class="presets-grid" id="presetsGrid">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="divider"><span>Or Custom Learning Indicators</span></div>
+
+          <form id="studentForm" class="student-form">
+            <div class="input-grid">
+              <div class="slider-control">
+                <div class="slider-header">
+                  <label for="inpStudyHours">Weekly Study Hours</label>
+                  <span class="slider-val-badge" id="valStudyHours">20.0 hrs</span>
+                </div>
+                <input type="range" id="inpStudyHours" min="0" max="44" step="0.5" value="20">
+                <div class="slider-scale"><span>0h</span><span>20h</span><span>44h</span></div>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-header">
+                  <label for="inpAttendance">Lecture Attendance Rate</label>
+                  <span class="slider-val-badge" id="valAttendance">80%</span>
+                </div>
+                <input type="range" id="inpAttendance" min="0" max="100" step="1" value="80">
+                <div class="slider-scale"><span>0%</span><span>75% (Min)</span><span>100%</span></div>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-header">
+                  <label for="inpAssignments">Assignment Completion</label>
+                  <span class="slider-val-badge" id="valAssignments">75%</span>
+                </div>
+                <input type="range" id="inpAssignments" min="0" max="100" step="1" value="75">
+                <div class="slider-scale"><span>0%</span><span>70% (Min)</span><span>100%</span></div>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-header">
+                  <label for="inpOnlineCourses">Online Modules Completed</label>
+                  <span class="slider-val-badge" id="valOnlineCourses">10 modules</span>
+                </div>
+                <input type="range" id="inpOnlineCourses" min="0" max="20" step="1" value="10">
+                <div class="slider-scale"><span>0</span><span>10</span><span>20</span></div>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-header">
+                  <label for="inpAge">Student Age</label>
+                  <span class="slider-val-badge" id="valAge">22 yrs</span>
+                </div>
+                <input type="range" id="inpAge" min="18" max="29" step="1" value="22">
+                <div class="slider-scale"><span>18</span><span>24</span><span>29</span></div>
+              </div>
+            </div>
+
+            <div class="selects-grid">
+              <div class="select-group">
+                <label for="selMotivation">Motivation Level</label>
+                <select id="selMotivation" class="form-select">
+                  <option value="0">Low Motivation</option>
+                  <option value="1" selected>Medium Motivation</option>
+                  <option value="2">High Motivation</option>
+                </select>
+              </div>
+              <div class="select-group">
+                <label for="selResources">Learning Resources</label>
+                <select id="selResources" class="form-select">
+                  <option value="0">Low (Limited Materials)</option>
+                  <option value="1" selected>Medium (Standard Library)</option>
+                  <option value="2">High (Rich Reference Access)</option>
+                </select>
+              </div>
+              <div class="select-group">
+                <label for="selStress">Perceived Stress Level</label>
+                <select id="selStress" class="form-select">
+                  <option value="0">Low (Calm & Balanced)</option>
+                  <option value="1" selected>Moderate (Manageable)</option>
+                  <option value="2">High (Elevated Anxiety)</option>
+                </select>
+              </div>
+              <div class="select-group">
+                <label for="selLearningStyle">Learning Style</label>
+                <select id="selLearningStyle" class="form-select">
+                  <option value="0" selected>Visual Learner</option>
+                  <option value="1">Auditory Learner</option>
+                  <option value="2">Reading & Writing</option>
+                  <option value="3">Kinesthetic / Practical</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="switches-grid">
+              <label class="switch-chip active" id="chipDiscussions"><input type="checkbox" id="chkDiscussions" checked><span class="chip-check">✓</span> Academic Discussions</label>
+              <label class="switch-chip active" id="chipEduTech"><input type="checkbox" id="chkEduTech" checked><span class="chip-check">✓</span> Educational Tech</label>
+              <label class="switch-chip active" id="chipExtracurricular"><input type="checkbox" id="chkExtracurricular" checked><span class="chip-check">✓</span> Extracurricular Clubs</label>
+              <label class="switch-chip active" id="chipInternet"><input type="checkbox" id="chkInternet" checked><span class="chip-check">✓</span> Home Internet</label>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Predicted Score & Risk Plan -->
+        <div class="panel-card">
+          <div class="hero-diagnostic-banner">
+            <div class="score-circle-wrapper">
+              <svg class="score-gauge" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+                <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="score-content">
+                <span class="score-number" id="valScore">75.6</span>
+                <span class="score-max">/ 100</span>
+              </div>
+            </div>
+
+            <div class="hero-details">
+              <div class="tier-pill" id="tierPill">Grade B (Good)</div>
+              <h3 class="predicted-title">Predicted Examination Score</h3>
+              <div class="risk-alert-box" id="riskAlertBox">
+                <div class="risk-badge" id="riskBadge">Low Academic Risk</div>
+                <div class="risk-priority" id="riskPriority">Standard Academic Mentorship & On-Track</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- What-If Uplift -->
+          <div class="what-if-box">
+            <div class="what-if-header">
+              <div class="what-if-title">✨ <strong>What-If Performance Uplift Simulation</strong></div>
+              <span class="what-if-sub">Estimated score gain with targeted behavioral improvements:</span>
+            </div>
+            <div class="what-if-grid">
+              <div class="what-if-card"><span class="what-if-delta" id="boostAttendance">+4.2 pts</span><span class="what-if-action">+15% Attendance</span></div>
+              <div class="what-if-card"><span class="what-if-delta" id="boostStudy">+3.8 pts</span><span class="what-if-action">+6h Study Time</span></div>
+              <div class="what-if-card"><span class="what-if-delta" id="boostAssignments">+2.9 pts</span><span class="what-if-action">+20% Homework</span></div>
+            </div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="recommendations-section">
+            <h4 class="section-heading">Explainable Recommendations</h4>
+            <div class="recs-list" id="recsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 4: CURATED YOUTUBE CHANNELS & NOTES DIRECTORY                    -->
+    <!-- ==================================================================== -->
+    <section class="tab-view" id="viewResources">
+      <div class="section-intro">
+        <div>
+          <h2 class="view-heading">Curated YouTube Channels, Playlists & Revision Notes</h2>
+          <p class="view-desc">Top-rated academic video creators, university lectures, formula cheat sheets, and study notes organized by subject discipline.</p>
+        </div>
+        <div class="filter-group" id="resourceFilterButtons">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <div class="resource-directory-grid" id="resourceDirectoryGrid">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add New Exam Record Modal -->
+  <div class="modal-overlay" id="examModal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Record New Exam Result</h3>
+        <button id="btnCloseModal" class="btn-close">&times;</button>
+      </div>
+      <form id="modalExamForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="examTitle">Exam / Assessment Name</label>
+            <input type="text" id="examTitle" class="form-input" placeholder="e.g. Mid-Term 1, Semester 3 Finals" required>
+          </div>
+          <div class="form-field">
+            <label for="examDate">Date</label>
+            <input type="date" id="examDate" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="modal-subjects-section">
+          <div class="modal-sub-header">
+            <strong>Subjects & Marks Obtained:</strong>
+            <button type="button" id="btnAddModalSubject" class="btn-text-sm">+ Add Subject</button>
+          </div>
+          <div class="modal-subjects-container" id="modalSubjectsContainer">
+            <!-- Dynamic rows -->
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btnCancelModal" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save & Track Trajectory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js?v=3"></script>
+</body>
+</html>
